@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Módulo 2 · Investigación de tendencias y oportunidades de contenido con IA</title>
+<link rel="stylesheet" href="reveal/reset.css">
+<link rel="stylesheet" href="reveal/reveal.css">
+<link rel="stylesheet" href="plugins/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="plugins/customcontrols/style.css">
+<link rel="stylesheet" href="plugins/chalkboard/style.css">
+<link rel="stylesheet" href="plugins/menu/menu.css">
+<style>
+@font-face{font-family:"Outfit";font-weight:400;src:url(assets/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:700;src:url(assets/outfit-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#fff6e3;--ink:#12343b;--muted:#47636a;--radius:40px;--c0:#ff9f1c;--c1:#2ec4b6;--c2:#b8e04a;--c3:#c3a6ff;--on0:#12343b;--on1:#08262c;--on2:#12343b;--on3:#12343b;--band1:#d3f0ec;--band2:#eaf8f6;--on-accent:#fff}
+section{--accent:#12343b}
+section[data-block="1"]{--accent:#006d77}section[data-block="2"]{--accent:#6b3fa0}section[data-block="3"]{--accent:#1d4e89}section[data-block="4"]{--accent:#9c4a00}
+.reveal .slides section[data-n]:not(.cover){background:radial-gradient(circle at 100% 0,#ffd166 0 170px,#ffe9b0 171px 260px,transparent 261px),var(--bg)}
+.reveal .slides section.cover{background:radial-gradient(circle at 100% 0,rgba(255,255,255,.16) 0 420px,transparent 421px),radial-gradient(circle at 85% 100%,rgba(255,159,28,.9) 0 220px,transparent 221px),var(--accent)}
+.reveal .slides section.stack{background:none}
+.controles3d{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;font-size:32px}
+.controles3d p{flex-basis:100%;margin:0;text-align:center;font-size:36px;font-weight:700}
+.controles3d button{font:inherit;padding:8px 28px;border:3px solid var(--ink);border-radius:40px;background:#fff;color:var(--ink);cursor:pointer}
+.controles3d button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.controles3d input{width:360px;vertical-align:middle;accent-color:#006d77}
+.reveal .controls,#customcontrols{--r-link-color:#ff9f1c;--r-link-color-hover:#c97800;color:#ff9f1c}
+#customcontrols>ul{top:8px;bottom:auto;left:8px}
+.escena3d canvas{display:block}
+.ciclo3d{display:grid;grid-template-columns:1040px 1fr;gap:28px;height:600px;align-items:center}
+.ciclo-esc canvas{display:block;border-radius:28px;background:rgba(255,255,255,.55)}
+.ciclo-panel{--paso:#ff9f1c;box-sizing:border-box;height:560px;padding:32px 36px;border-radius:32px;background:#fff;border:6px solid var(--paso);box-shadow:0 12px 32px rgba(18,52,59,.14);display:flex;flex-direction:column;gap:18px}
+.ciclo-cab{display:flex;align-items:center;gap:22px}
+.ciclo-ico{width:92px;height:92px;border-radius:50%;background:var(--paso);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:44px}
+.ciclo-panel h3{margin:0;font-size:60px;line-height:1.05}
+.ciclo-txt{margin:0;font-size:48px;line-height:1.2;font-weight:700}
+.ciclo-nota{margin:0;font-size:32px;line-height:1.25;color:var(--muted)}
+.ciclo-sig{margin:auto 0 0;font-size:30px;color:var(--muted)}
+.ciclo-pasos{display:flex;gap:12px}
+.ciclo-pasos b{flex:1;height:14px;border-radius:7px;background:rgba(18,52,59,.14)}
+.ciclo-pasos b.hecho{background:var(--muted)}.ciclo-pasos b.act{background:var(--paso)}
+html,body,.reveal-viewport{background:#111}
+.reveal{font-family:Outfit,sans-serif;color:var(--ink);font-size:36px}
+.reveal .slides{text-align:left}
+.reveal .slides section[data-n]{box-sizing:border-box;height:1080px;padding:60px 90px 90px}
+section[data-block="5"]{--accent:#2f5d1e}
+.reveal h1,.reveal h2,.reveal h3{font-family:inherit;color:inherit;text-transform:none;margin:0;line-height:1.1;letter-spacing:0;font-weight:700}
+.reveal h2{font-size:68px;padding-bottom:22px;margin-bottom:36px;max-width:1560px;background:linear-gradient(var(--accent),var(--accent)) left bottom/128px 8px no-repeat}
+.reveal h3{font-size:46px}
+.reveal p,.reveal ul,.reveal ol{margin:0}
+.reveal .slides section.cover{color:#fff;text-align:center;padding-top:200px}
+.cover img{width:260px;background:#fff;border-radius:var(--radius);box-shadow:0 0 0 28px #fff;margin:0 0 90px}
+.reveal .cover h1{font-size:130px;margin-bottom:30px}.cover p{font-size:50px}
+.reveal .pie{position:absolute;left:90px;right:90px;bottom:34px;font-size:24px;color:var(--muted)}
+.bloque{position:absolute;right:90px;bottom:34px;font-size:24px;color:var(--muted)}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:36px}
+.card{background:var(--c);color:var(--on);border-radius:var(--radius);padding:48px 40px;min-height:420px;display:flex;flex-direction:column;gap:28px}
+.card.k0{--c:var(--c0);--on:var(--on0)}.card.k1{--c:var(--c1);--on:var(--on1)}.card.k2{--c:var(--c2);--on:var(--on2)}.card.k3{--c:var(--c3);--on:var(--on3)}
+.card i{width:80px;height:80px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.card p{font-size:38px;line-height:1.3}
+.cifras .card h3{font-size:120px}
+.dos-col .card{min-height:0;padding:24px 36px;gap:10px}
+.dos-col .card p{font-size:30px}
+.flujo .cards{gap:60px}.flujo .card{position:relative}.flujo .card h3{font-size:40px}
+.flujo .card:not(:last-child)::after{content:"→";position:absolute;right:-50px;top:45%;color:var(--accent);font-size:44px}
+.reveal .clave{margin-top:44px;font-size:44px;font-weight:700;text-align:center}
+.reveal .sub{margin-top:18px;font-size:32px;text-align:center}
+.reveal blockquote{width:100%;box-sizing:border-box;margin:40px 0;padding:80px;background:#fff;border-radius:var(--radius);border:8px solid var(--c0);font-size:64px;font-weight:700;font-style:normal;line-height:1.25;box-shadow:none}
+.reveal ol.indice,.reveal ul.filas,.reveal ul.refs{display:flex;flex-direction:column;gap:24px;margin:0;list-style:none;width:100%}
+.indice li{display:flex;align-items:center;gap:36px;background:#fff;border-radius:60px;padding:30px 40px;font-size:44px}
+.indice i{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;background:var(--c1)}
+.indice span{flex:1}
+.filas li{background:#fff;border-radius:32px;border-left:20px solid var(--c1);padding:34px 44px}.filas li p{margin-top:10px}
+.refs li{background:#fff;border-radius:24px;padding:28px 36px;overflow-wrap:anywhere}
+.reveal table{width:100%;margin:0;border-collapse:collapse;font-size:34px}
+.reveal table th,.reveal table td{padding:24px;border:3px solid var(--bg);background:var(--band1);text-align:left;vertical-align:middle}
+.reveal table tr:nth-child(odd) td{background:var(--band2)}
+.reveal table th{background:var(--accent);color:var(--on-accent)}
+.ver-brechas tr.brecha td{background:var(--c0)!important;font-weight:700}
+.escena3d{position:relative}.escena3d canvas{margin:0 auto}
+.reveal button{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:40px;padding:8px 28px;cursor:pointer}
+.reveal button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.reveal button:focus-visible,.reveal input:focus-visible,.reveal select:focus-visible{outline:5px solid var(--c0);outline-offset:3px}
+.controles3d button,.matriz-nav button,.prompt-tools button,.timer-btns button,.demo-controles button,.acciones button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+::selection{background:#ffd166;color:var(--ink)}
+input,select{caret-color:var(--accent)}
+.acciones{text-align:center;margin-top:24px!important;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap}
+.dos{display:flex;gap:36px;align-items:center;height:600px;margin-bottom:14px}
+.lado{flex:1;display:flex;flex-direction:column;gap:16px}
+.reveal ol.lista{flex:1;margin:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.lista li{background:#fff;border-radius:18px;border:3px solid rgba(18,52,59,.14);padding:10px 18px;font-size:25px;line-height:1.25;cursor:pointer;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;transition:transform .15s,border-color .15s}
+.lista li:hover{transform:translateX(4px)}
+.lista li .f-txt{flex:1 1 65%}
+.lista li .f-sim{font-size:22px;padding:4px 14px;border-radius:20px;border:2px solid var(--ink);background:#fff;font-weight:700}
+.lista li .f-sim.falla{background:#fde8ea;border-color:#c1121f;color:#c1121f}
+.lista li em{flex-basis:100%;display:block;font-style:normal;font-weight:700;font-size:24px}
+.lista li.ok{border-color:#0f968a;background:#eefaf8}.lista li.mal{border-color:#c1121f;background:#fde8ea}
+.embudo-veredicto{padding:14px 24px;border-radius:20px;font-size:28px;font-weight:700;text-align:center;border:3px solid transparent;background:#fff;font-variant-numeric:tabular-nums}
+.embudo-veredicto.ok{border-color:#0f968a;background:#d3f0ec;color:var(--ink)}
+.embudo-veredicto.mal{border-color:#c1121f;background:#fde8ea;color:#8a0b15}
+.embudo-panel{display:flex;flex-direction:column;gap:12px;flex:1}
+.controles3d .estado3d{flex-basis:100%;font-size:26px;font-weight:400;color:var(--muted);margin:0}
+.dos-col .card{transition:transform .2s,box-shadow .2s,opacity .2s,border-color .2s;border:4px solid transparent}
+.dos-col .card.activo{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 12px 26px rgba(18,52,59,.14)}
+.dos-col .card.atenuado{opacity:.58}
+.cuads{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reveal .cuads button{border-radius:22px;font-size:24px;min-height:106px;padding:10px 14px;transition:transform .15s,background .15s,border-color .15s}.cuads b{display:block;margin-bottom:4px}
+.reveal .cuads button.ok{background:#d3f0ec;border-color:#0f968a;color:var(--ink)}
+.reveal .cuads button.mal{background:#fde8ea;border-color:#c1121f;color:#8a0b15}
+.matriz-head{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:25px;color:var(--muted)}
+.matriz-progreso{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:4px 16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.matriz-nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.reveal .respuesta{font-size:28px;font-weight:700;min-height:70px;text-align:center}
+.pasos4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.reveal .pasos4 button{border-radius:24px;font-size:26px;padding:14px}.pasos4 b{display:block;font-size:36px}
+.cluster-traza{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#fff;border:3px solid var(--accent);border-radius:24px;padding:12px 22px;font-size:26px;min-height:46px}
+.cluster-traza .traza-badge{background:var(--c1);color:var(--ink);border-radius:16px;padding:4px 14px;font-weight:700}
+.cluster-traza .traza-paso{font-weight:700}
+.cluster-traza .traza-flecha{color:var(--accent);font-weight:700}
+.ciclo-rol{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:6px 18px;border-radius:24px;background:var(--band2);border:2px solid var(--ink);font-size:26px;font-weight:700}
+.semaforo{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.reveal .semaforo button{--l:#2e7d32;border:8px solid var(--l);border-radius:var(--radius);min-height:400px;padding:28px 30px;display:flex;flex-direction:column;align-items:center;gap:20px;background:#fff;color:var(--ink);transition:transform .2s,opacity .2s}
+.semaforo button::before{content:"";width:116px;height:116px;border-radius:50%;background:var(--l)}
+.reveal .semaforo .amarillo{--l:#f5b700}.reveal .semaforo .rojo{--l:#c1121f}
+.reveal .semaforo button[aria-pressed="true"]{background:color-mix(in srgb,var(--l) 25%,#fff);color:var(--ink);transform:scale(1.03)}
+.reveal .semaforo.tiene-activo button:not([aria-pressed="true"]){opacity:.52}
+.semaforo-detalle{margin-top:20px;background:#fff;border:4px solid var(--ink);border-radius:28px;padding:20px 30px;min-height:92px;font-size:28px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 10px 24px rgba(18,52,59,.08)}
+.semaforo-detalle.luz-verde{border-color:#2e7d32;background:#f0f9f1}
+.semaforo-detalle.luz-amarillo{border-color:#d49b00;background:#fff9e2}
+.semaforo-detalle.luz-rojo{border-color:#c1121f;background:#fde8ea}
+.bajas .card{min-height:0;padding:24px 30px;gap:12px}.bajas .card p{font-size:29px}
+.quiz{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.caso{display:grid;grid-template-columns:1fr repeat(3,185px) 320px;gap:14px;align-items:center;font-size:28px;background:rgba(255,255,255,.72);padding:10px 18px;border-radius:20px;border:2px solid rgba(18,52,59,.1)}
+.caso button{font-size:25px;padding:6px 16px}
+.caso button.ok{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.caso button.mal{background:#c1121f;border-color:#c1121f;color:#fff}
+.caso output{font-size:24px;font-weight:700}
+.quiz-pie{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border:3px solid var(--accent);border-radius:24px;padding:12px 24px;font-size:26px}
+.quiz-score{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prompt .campos{display:flex;gap:32px;margin-bottom:16px;align-items:center;flex-wrap:wrap;font-size:30px}
+.prompt input{font:inherit;padding:8px 18px;border:3px solid var(--ink);border-radius:20px;width:420px;background:#fff}
+.prompt-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px;font-size:24px}
+.prompt-tools .chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.reveal .prompt-tools button{font-size:23px;padding:6px 18px}
+.reveal .prompt-tools button.copiado{background:#0f968a;border-color:#0f968a;color:#fff}
+.hoja{background:#fff;border-radius:var(--radius);padding:28px 48px;border:6px solid var(--c1)}.hoja p{margin-top:16px;font-size:32px}
+.hoja mark{background:#ffe9b0;color:inherit;padding:0 6px;border-radius:8px}
+.cifras .card[data-cifra]{cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative}
+.cifras .card[data-cifra]:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(18,52,59,.14)}
+.cifra-barra{height:14px;border-radius:7px;background:rgba(255,255,255,.55);overflow:hidden;margin-top:auto}
+.cifra-barra i{display:block;width:var(--pct,50%);height:100%;border-radius:7px;background:var(--ink)}
+.cifra-hint{font-size:24px;font-weight:700;opacity:.85;display:flex;align-items:center;gap:8px}
+.cifra-fuente{margin-top:8px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.92);color:var(--ink);font-size:24px;line-height:1.3;display:none}
+.cifras .card[aria-expanded="true"] .cifra-fuente{display:block}
+.indice li.indice-btn{cursor:pointer;transition:transform .18s,box-shadow .18s;border:3px solid transparent}
+.indice li.indice-btn:hover,.indice li.indice-btn:focus-visible{transform:translateX(8px);border-color:var(--accent);box-shadow:0 10px 22px rgba(18,52,59,.1);outline:none}
+.indice-meta{margin-top:20px;font-size:28px;color:var(--muted);text-align:center}
+.flujo-con-demo .card{min-height:255px;padding:28px 28px;gap:14px}
+.flujo-con-demo .card p{font-size:29px}
+.flujo-con-demo .card.paso-activo{outline:6px solid var(--ink);transform:translateY(-4px);box-shadow:0 12px 24px rgba(18,52,59,.14)}
+.demo-panel{margin-top:22px;background:#fff;border:4px solid var(--accent);border-radius:28px;padding:20px 28px;box-shadow:0 10px 24px rgba(18,52,59,.1);display:flex;flex-direction:column;gap:14px}
+.demo-cab{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.demo-cab strong{font-size:28px}
+.demo-controles{display:flex;gap:10px;flex-wrap:wrap}
+.reveal .demo-controles button{font-size:23px;padding:6px 18px}
+.demo-texto{font-size:27px;line-height:1.35;background:var(--bg);padding:14px 20px;border-radius:18px;border:2px solid rgba(18,52,59,.12)}
+.demo-texto mark.bandera-hl{background:#fde8ea;color:#8a0b15;padding:2px 8px;border-radius:8px;font-weight:700}
+.demo-nota{font-size:25px;color:var(--muted)}
+.grafica-alcance{margin-top:18px;background:#fff;border:4px solid var(--accent);border-radius:28px;padding:18px 28px;box-shadow:0 10px 24px rgba(18,52,59,.08)}
+.grafica-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:10px;flex-wrap:wrap}
+.grafica-top strong{font-size:28px}
+.grafica-btns{display:flex;gap:10px;flex-wrap:wrap}
+.reveal .grafica-btns button{font-size:22px;padding:6px 16px}
+.grafica-wrap{position:relative;height:255px;width:100%}
+.grafica-nota{margin-top:8px;font-size:24px;color:var(--muted);text-align:center}
+.grafica-alcance+.clave{margin-top:18px;font-size:36px}
+.tabla-oculta tbody tr:not(.revelada) td:last-child{color:transparent;position:relative;cursor:pointer;user-select:none}
+.tabla-oculta tbody tr:not(.revelada) td:last-child::after{content:"Clic para revelar";position:absolute;inset:8px 14px;display:flex;align-items:center;justify-content:center;background:#fff;border:2px dashed var(--accent);border-radius:16px;color:var(--ink);font-size:24px;font-weight:700}
+.tabla-oculta tbody tr{cursor:pointer}
+.celda-nivel{font-size:26px!important;padding:6px 18px!important;border-width:2px!important;min-width:170px}
+.celda-nivel.nivel-profundo{background:#d3f0ec!important;border-color:#0f968a!important}
+.celda-nivel.nivel-superficial{background:#fff3cd!important;border-color:#c97800!important}
+.celda-nivel.nivel-ninguno{background:#fde8ea!important;border-color:#c1121f!important}
+.brecha-resumen{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.anon-box{margin-top:22px;background:#fff;border:4px solid var(--accent);border-radius:28px;padding:24px 30px;box-shadow:0 10px 24px rgba(18,52,59,.1);display:flex;flex-direction:column;gap:16px}
+.anon-cab{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.anon-cab strong{font-size:30px}
+.anon-texto{font-size:30px;line-height:1.45;background:var(--bg);padding:20px 26px;border-radius:20px;border:2px solid rgba(18,52,59,.14)}
+.tok-pii{background:#fde8ea;color:#8a0b15;padding:2px 8px;border-radius:8px;font-weight:700}
+.tok-safe{background:#d3f0ec;color:#08262c;padding:2px 8px;border-radius:8px;font-weight:700}
+.anon-pie{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:26px;color:var(--muted)}
+.veredicto-box{margin-top:22px;background:#fff;border:4px solid var(--accent);border-radius:28px;padding:24px 30px;display:grid;grid-template-columns:1fr 1fr 440px;gap:24px;align-items:center;box-shadow:0 10px 24px rgba(18,52,59,.1)}
+.veredicto-grupo{display:flex;flex-direction:column;gap:10px}
+.veredicto-grupo strong{font-size:26px}
+.veredicto-btns{display:flex;gap:10px;flex-wrap:wrap}
+.reveal .veredicto-btns button{font-size:23px;padding:6px 16px}
+.veredicto-res{padding:20px 24px;border-radius:22px;text-align:center;border:3px solid transparent}
+.veredicto-res h4{margin:0 0 6px;font-size:32px}
+.veredicto-res p{margin:0;font-size:24px}
+.veredicto-res.v-apta{background:#d3f0ec;border-color:#0f968a}
+.veredicto-res.v-ajuste{background:#fff3cd;border-color:#d49b00}
+.veredicto-res.v-rechazada{background:#fde8ea;border-color:#c1121f}
+.timer-bar{margin-top:22px;background:#fff;border:4px solid var(--accent);border-radius:26px;padding:16px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:0 10px 24px rgba(18,52,59,.08)}
+.timer-reloj{font-size:42px;font-weight:700;font-variant-numeric:tabular-nums;min-width:120px}
+.timer-info{flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px}
+.timer-fase{font-size:26px;font-weight:700}
+.timer-pista{height:12px;border-radius:6px;background:rgba(18,52,59,.14);overflow:hidden}
+.timer-pista b{display:block;height:100%;width:0%;background:var(--accent);transition:width .3s}
+.timer-btns{display:flex;gap:10px;flex-wrap:wrap}
+.reveal .timer-btns button{font-size:24px;padding:6px 18px}
+.reveal .timer-btns button.copiado{background:#0f968a;border-color:#0f968a;color:#fff}
+.card.fase-activa{outline:6px solid var(--ink);transform:translateY(-6px);box-shadow:0 14px 28px rgba(18,52,59,.18)}
+.act-con-audit .card{min-height:300px;padding:30px 32px;gap:16px}
+.act-con-audit .card p{font-size:32px}
+.audit-vivo{margin-top:16px;background:#fff;border:4px solid var(--accent);border-radius:24px;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.audit-vivo strong{font-size:25px}
+.audit-filtros{display:flex;gap:10px;flex-wrap:wrap}
+.reveal .audit-filtros button{font-size:23px;padding:6px 14px;border-radius:18px}
+.reveal .audit-filtros button.ok{background:#d3f0ec;border-color:#0f968a}
+.reveal .audit-filtros button.mal{background:#fde8ea;border-color:#c1121f;color:#8a0b15}
+.audit-badge{font-size:24px;font-weight:700;padding:6px 18px;border-radius:20px}
+.audit-badge.v-apta{background:#d3f0ec;color:var(--ink)}
+.audit-badge.v-ajuste{background:#fff3cd;color:var(--ink)}
+.audit-badge.v-rechazada{background:#fde8ea;color:#8a0b15}
+.cards[data-entregables] .card{cursor:pointer;transition:transform .18s,box-shadow .18s}
+.cards[data-entregables] .card:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(18,52,59,.12)}
+.entregable-estado{margin-top:auto;align-self:flex-start;padding:8px 18px;border-radius:24px;background:rgba(255,255,255,.88);font-size:24px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.card.entregable-ok{outline:6px solid var(--ink)}
+.card.entregable-ok .entregable-estado{background:var(--ink);color:#fff}
+.taller-progreso{margin-top:24px;font-size:32px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.reveal .sub+.cards{margin-top:44px}
+html.print-pdf .reveal .slides section[data-n],html.reveal-print .reveal .slides section[data-n]{padding:60px 90px 90px!important}
+html.print-pdf .cifra-fuente,html.reveal-print .cifra-fuente{display:block!important}
+html.print-pdf .timer-bar,html.reveal-print .timer-bar,html.print-pdf .acciones button,html.reveal-print .acciones button{display:none!important}
+html.print-pdf .tabla-oculta tbody tr td:last-child,html.reveal-print .tabla-oculta tbody tr td:last-child{color:inherit!important}
+html.print-pdf .tabla-oculta tbody tr td:last-child::after,html.reveal-print .tabla-oculta tbody tr td:last-child::after{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.reveal *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section>
+<section data-n="1" data-block="0" class="cover">
+<img src="assets/image1.png" alt=""><h1>Módulo 2</h1><p>Investigación de tendencias y oportunidades de contenido con IA</p>
+<aside class="notes"><p>2 min. Bienvenida. Idea fuerza: pasar de la intuición del creador a evidencia verificable. Recuerda en una frase lo visto en el Módulo 1 (qué es un LLM, por qué alucina).</p></aside>
+</section>
+<section data-n="2" data-block="0">
+<h2>Investigar con IA exige evidencia verificable</h2><div class="cards "><div class="card k0 fragment"><h3>Distinguir</h3><p>un LLM (modelo de lenguaje) sin conexión de uno con RAG (generación aumentada por recuperación)</p></div><div class="card k1 fragment"><h3>Verificar</h3><p>cada tendencia de la IA con las 5 preguntas</p></div><div class="card k2 fragment"><h3>Encontrar</h3><p>oportunidades en el sector, la competencia y el público</p></div></div><p class="pie">Esquema del curso, Semana 2. · Introducción</p>
+<aside class="notes"><p>2 min. Objetivo central: capacitar al asistente de IA para descubrir oportunidades de contenido sólidas, trazables y comercialmente viables. Al final de la sesión cada persona tendrá tres entregables.</p></aside>
+</section>
+<section data-n="3" data-block="0">
+<h2>La IA ya es común y casi la mitad ve peor calidad</h2><div class="cards cifras" data-cifras><div class="card k0 fragment"><h3>86.4 %</h3><p>de los equipos de marketing usa IA en alguna área</p></div><div class="card k1 fragment"><h3>74 %</h3><p>de páginas nuevas en inglés (abr. 2025) tenía contenido de IA</p></div><div class="card k2 fragment"><h3>49 %</h3><p>de consumidores de EE. UU. dice que la IA generativa empeoró la calidad</p></div></div><p class="pie">Fuentes: HubSpot, State of Marketing 2026; Ahrefs (may. 2025); Gartner (mar. 2026), vía Enrich Labs.</p><p class="bloque">Introducción</p>
+<aside class="notes"><p>3 min. Tres cifras del contexto del sector. Pregunta al grupo: ¿por qué si casi todos usan IA, casi la mitad de los consumidores percibe peor calidad? Respuesta guía: volumen sin verificación ni criterio editorial. Verificar cada cifra en su fuente primaria antes de citarla (libreta del curso).</p></aside>
+</section>
+<section data-n="4" data-block="0">
+<h2>Índice</h2><ol class="indice" data-indice><li class="k0"><i>1</i><span>Cómo investiga la IA: LLM, búsqueda y RAG</span><b>29 min</b></li><li class="k1"><i>2</i><span>Framework de verificación: las 5 preguntas</span><b>37 min</b></li><li class="k2"><i>3</i><span>Tres fuentes de oportunidades</span><b>23 min</b></li><li class="k3"><i>4</i><span>Ética, priorización y criterio humano · Taller</span><b>31 min</b></li></ol><p class="pie">Introducción</p>
+<aside class="notes"><p>1 min. Presentar la ruta de 2 horas y los tiempos aproximados.</p></aside>
+</section>
+</section>
+<section>
+<section data-n="5" data-block="1" class="cover">
+<img src="assets/image1.png" alt=""><h1>Bloque 1</h1><p>Cómo investiga la IA: memoria congelada frente a recuperación dinámica</p>
+<aside class="notes"><p>1 min. Abrir el bloque. Duración aproximada: 21 min (29 con la introducción).</p></aside>
+</section>
+<section data-n="6" data-block="1">
+<h2>Un LLM sin web responde con memoria vieja</h2><blockquote>¿Confiarías en las modas que cite alguien que lleva un año sin informarse?</blockquote><p class="clave fragment">Un LLM sin web está igual: responde seguro, con datos hasta su fecha de corte.</p><p class="pie">Bloque 1 · Cómo investiga la IA</p>
+<aside class="notes"><p>2 min. Pregunta detonante. Pide al grupo que imagine preguntar por tendencias a alguien que dejó de leer noticias hace un año. Conecta con el corte de entrenamiento del LLM.</p></aside>
+</section>
+<section data-n="7" data-block="1">
+<h2>Un LLM responde de memoria; RAG consulta fuentes</h2><div class="cards dos-col"><div class="card k0"><h3>LLM independiente</h3><p><b>Examen a libro cerrado.</b> Solo usa sus pesos internos y datos pasados, con fecha de corte fija.</p></div><div class="card k1"><h3>RAG / búsqueda web</h3><p><b>Examen a libro abierto.</b> Consulta índices y documentos externos actualizados antes de redactar.</p></div></div><div class="escena3d" data-escena="libro" data-prevent-swipe role="group" aria-label="Libro cerrado frente a libro abierto con documentos" style="height:470px"></div><p class="pie">Esquema del curso, Semana 2. · Bloque 1 · Cómo investiga la IA</p>
+<aside class="notes"><p>4 min. LLM independiente = examen a libro cerrado: solo pesos internos y datos pasados con fecha de corte. RAG = examen a libro abierto: consulta índices y documentos externos actualizados antes de redactar.</p></aside>
+</section>
+<section data-n="8" data-block="1">
+<h2>RAG gana en frescura y trazabilidad</h2><table class=""><tr><th></th><th>LLM sin conexión</th><th>LLM con búsqueda / RAG</th></tr><tr><td>Fuente de datos</td><td>Pesos internos</td><td>Índices y documentos externos</td></tr><tr><td>Frescura</td><td>Hasta la fecha de corte</td><td>Tan reciente como la fuente consultada</td></tr><tr><td>Trazabilidad</td><td>No garantizada</td><td>Enlaces a fuentes auditables</td></tr><tr><td>Riesgo de alucinación</td><td>Alto en temas recientes</td><td>Menor, no desaparece</td></tr></table><p class="pie">Elaboración propia a partir del esquema del curso. · Bloque 1 · Cómo investiga la IA</p>
+<aside class="notes"><p>3 min. Leer la tabla por filas. Insistir en la última: la tendencia nueva sólo se puede detectar con recuperación.</p></aside>
+</section>
+<section data-n="9" data-block="1">
+<h2>Sin web, la IA vende modas viejas como nuevas</h2><div class="flujo flujo-con-demo"><div class="cards "><div class="card k0 fragment"><h3>Pregunta</h3><p>«¿Qué tendencias hay en mi nicho?»</p></div><div class="card k1 fragment"><h3>LLM sin web</h3><p>Responde desde memoria con fecha de corte</p></div><div class="card k2 fragment"><h3>Respuesta fluida</h3><p>Suena segura y bien redactada</p></div><div class="card k3 fragment"><h3>Moda obsoleta</h3><p>Se presenta como novedad vigente</p></div></div></div><div class="demo-panel" data-demo="sin-web"></div><p class="pie">Bloque 1 · Cómo investiga la IA</p>
+<aside class="notes"><p>3 min. Recorrer el flujo. El peligro no es que la IA no sepa, sino que presenta lo antiguo con seguridad como novedad vigente (alucinación sintáctica).</p></aside>
+</section>
+<section data-n="10" data-block="1">
+<h2>Cada afirmación debe llevar fuente auditable</h2><div class="flujo flujo-con-demo"><div class="cards "><div class="card k0 fragment"><h3>Afirmación</h3><p>La IA propone un dato o tendencia</p></div><div class="card k1 fragment"><h3>Enlace</h3><p>Cita la fuente que consultó</p></div><div class="card k2 fragment"><h3>Fuente primaria</h3><p>Se abre el informe original</p></div><div class="card k3 fragment"><h3>Auditoría</h3><p>Se contrasta y se registra</p></div></div></div><div class="demo-panel" data-demo="auditoria"></div><p class="pie">Bloque 1 · Cómo investiga la IA</p>
+<aside class="notes"><p>3 min. Con recuperación se puede enlazar a la fuente primaria y auditar cada afirmación. Regla: sin enlace verificable, el dato no entra al plan de contenido.</p></aside>
+</section>
+<section data-n="11" data-block="1">
+<h2>Actividad 1 (5 min, en tu celular): con y sin búsqueda</h2><div class="cards "><div class="card k0 fragment"><i>1</i><h3>Elige un nicho (1 min)</h3><p>Usa un asistente de IA gratuito</p></div><div class="card k1 fragment"><i>2</i><h3>Pregunta dos veces (2 min)</h3><p>«Tendencias de [nicho]»: sin web y luego con web</p></div><div class="card k2 fragment"><i>3</i><h3>Compara y comparte (2 min)</h3><p>¿Cambian las fechas? ¿Abre cada enlace?</p></div></div><div data-fases="60,120,120" data-prompt="Sin buscar en la web, ¿qué tendencias hay en [nicho]?&#10;---&#10;Busca en la web tendencias actuales de [nicho] con enlaces verificables y fechas recientes."></div><p class="pie">Bloque 1 · Cómo investiga la IA</p>
+<aside class="notes"><p>5 min. Individual, solo con el celular. En un chat nuevo pedir «Sin buscar en la web, ¿qué tendencias hay en [nicho]?»; en otro, «Busca en la web...» y exigir enlaces y fechas. Plan B: si la app busca de todos modos y ambas traen enlaces, anotarlo y comparar las fechas. Dos personas comparten un hallazgo. Comprobar que cada enlace abra.</p></aside>
+</section>
+</section>
+<section>
+<section data-n="12" data-block="2" class="cover">
+<img src="assets/image1.png" alt=""><h1>Bloque 2</h1><p>Matriz de control: las 5 preguntas de verificación</p>
+<aside class="notes"><p>1 min. Abrir el bloque. Duración aproximada: 37 min.</p></aside>
+</section>
+<section data-n="13" data-block="2">
+<h2>Sin verificación, la IA pone en riesgo la marca</h2><div class="cards "><div class="card k0 fragment"><h3>Reputación</h3><p>Publicar un dato falso o una tendencia caduca erosiona la confianza</p></div><div class="card k1 fragment"><h3>Operación</h3><p>Producir contenido sobre algo sin demanda desperdicia tiempo y presupuesto</p></div><div class="card k2 fragment"><h3>Regla del curso</h3><p>Ninguna tendencia de la IA pasa a la estrategia sin superar los 5 filtros</p></div></div><p class="pie">Bloque 2 · Verificación</p>
+<aside class="notes"><p>2 min. La adopción de IA sin gobernanza expone a errores operativos graves y daña la reputación. Ninguna tendencia sugerida por la IA entra a la estrategia sin superar los cinco filtros.</p></aside>
+</section>
+<section data-n="14" data-block="2">
+<h2>Toda tendencia debe superar cinco filtros</h2><div class="escena3d" data-escena="embudo" data-datos="{&quot;filtros&quot;: [[&quot;Exactitud&quot;, &quot;¿Es cierto el dato?&quot;], [&quot;Atribución&quot;, &quot;¿Quién lo dice?&quot;], [&quot;Actualidad&quot;, &quot;¿Sigue vigente?&quot;], [&quot;Alcance&quot;, &quot;¿Tiene masa crítica?&quot;], [&quot;Adecuación comercial&quot;, &quot;¿Encaja con la marca?&quot;]]}" data-prevent-swipe role="group" aria-label="Embudo de cinco filtros" style="height:700px"></div><p class="sub">Oportunidad bruta  →  filtros  →  aprobada</p><p class="pie">Bloque 2 · Verificación</p><p class="sr">1  Exactitud · ¿Es cierto el dato? 2  Atribución · ¿Quién lo dice? 3  Actualidad · ¿Sigue vigente? 4  Alcance · ¿Tiene masa crítica? 5  Adecuación comercial · ¿Encaja con la marca?</p>
+<aside class="notes"><p>3 min. Embudo: una oportunidad bruta pasa por cinco filtros; solo la que supera todos se aprueba. Mnemotecnia: E-A-A-A-A.</p></aside>
+</section>
+<section data-n="15" data-block="2">
+<h2>Exactitud: la cifra debe coincidir con el original</h2><ul class="filas"><li class="k0 fragment"><h3>¿Informe original?</h3><p>Abre el enlace tú mismo.</p></li><li class="k1 fragment"><h3>¿Coincide la cifra?</h3><p>Mismo número, población y año.</p></li><li class="k2 fragment"><h3>¿Sesgo de contexto?</h3><p>¿Falta una condición clave?</p></li></ul><p class="clave">Una cifra inventada puede sonar exacta.</p><p class="pie">Bloque 2 · Verificación</p>
+<aside class="notes"><p>4 min. Contrasta cada cifra con el informe primario original. Descarta sesgos y alucinaciones de contexto: una estadística sintética puede sonar exacta y no existir. Pide al grupo un ejemplo de cada pregunta guía. Condiciones: no basta con que la IA mencione el informe; revisa si se omitió algo que cambie el sentido y descarta alucinaciones de contexto.</p></aside>
+</section>
+<section data-n="16" data-block="2">
+<h2>Atribución: sin autor verificable, no hay dato</h2><p class="sub">Identifica quién lo afirma.</p><ul class="filas"><li class="k0 fragment"><h3>¿Autor o institución?</h3><p>Nombre completo, no «estudios demuestran».</p></li><li class="k1 fragment"><h3>¿Es verificable?</h3><p>Panel, muestra y metodología consultables.</p></li><li class="k2 fragment"><h3>¿Dato huérfano?</h3><p>Sin origen = fabricado hasta probar lo contrario.</p></li></ul><p class="clave">Evita datos huérfanos o fabricados.</p><p class="pie">Bloque 2 · Verificación</p>
+<aside class="notes"><p>4 min. Identifica quién lo afirma. Evita datos huérfanos o fabricados. Pide al grupo un ejemplo de cada pregunta guía.</p></aside>
+</section>
+<section data-n="17" data-block="2">
+<h2>Actualidad: distingue picos nuevos de modas viejas</h2><ul class="filas"><li class="k0 fragment"><h3>¿Cuándo se publicó?</h3><p>Prioriza el último año.</p></li><li class="k1 fragment"><h3>¿Hay pico reciente?</h3><p>Compruébalo en una herramienta de tendencias.</p></li><li class="k2 fragment"><h3>¿Memoria del modelo?</h3><p>Puede repetir conceptos viejos.</p></li></ul><p class="clave">Separa lo emergente de lo viejo.</p><p class="pie">Bloque 2 · Verificación</p>
+<aside class="notes"><p>4 min. Fecha de la fuente y vigencia del tema. Distingue picos genuinamente emergentes de conceptos viejos. Pide al grupo un ejemplo de cada pregunta guía. Fecha de la fuente y vigencia del tema: comparar el interés en el tiempo; el LLM retiene conceptos obsoletos.</p></aside>
+</section>
+<section data-n="18" data-block="2">
+<h2>Alcance: busca masa crítica, no picos efímeros</h2><div class="cards bajas"><div class="card k0 fragment"><h3>¿Cuánta gente?</h3><p>Volumen de búsquedas, menciones o preguntas</p></div><div class="card k1 fragment"><h3>¿Cuánto dura?</h3><p>Crecimiento sostenido frente a pico de un día</p></div><div class="card k2 fragment"><h3>¿Dónde aparece?</h3><p>Varias plataformas y fuentes, no solo una</p></div></div><div class="grafica-alcance" data-alcance data-prevent-swipe></div><p class="clave">Alcance distingue una transformación estructural de un pico efímero sin masa crítica.</p><p class="pie">Bloque 2 · Verificación</p>
+<aside class="notes"><p>3 min. Alcance: ¿transformación estructural en la audiencia o pico efímero sin masa crítica? Pedir volumen, crecimiento sostenido y presencia en varias plataformas.</p></aside>
+</section>
+<section data-n="19" data-block="2">
+<h2>Adecuación: un tema viral puede dañar la marca</h2><div class="cards "><div class="card k0 fragment"><h3>Propuesta de valor</h3><p>¿Conecta con lo que vendemos y a quién?</p></div><div class="card k1 fragment"><h3>Brand safety</h3><p>¿Evita temas que dañen la reputación?</p></div><div class="card k2 fragment"><h3>Voz de marca</h3><p>¿Podemos hablarlo con nuestro tono?</p></div></div><p class="clave">Un tema viral que desdibuja la voz o el posicionamiento resulta contraproducente.</p><p class="pie">Bloque 2 · Verificación</p>
+<aside class="notes"><p>3 min. Un tema viral es contraproducente si compromete el posicionamiento o desdibuja la voz corporativa. Revisar propuesta de valor y brand safety.</p></aside>
+</section>
+<section data-n="20" data-block="2">
+<h2>Prioriza alto alcance con alta relevancia</h2><div class="escena3d" data-escena="matriz" data-datos="[[&quot;Alto alcance, baja relevancia&quot;, &quot;Evitar: viral pero fuera de marca&quot;], [&quot;Alto alcance, alta relevancia&quot;, &quot;Producir ya&quot;], [&quot;Bajo alcance, baja relevancia&quot;, &quot;Descartar&quot;], [&quot;Bajo alcance, alta relevancia&quot;, &quot;Nicho útil: programar&quot;]]" data-prevent-swipe role="group" aria-label="Matriz de alcance por relevancia" style="height:760px"></div><p class="pie">Vertical: alcance (arriba = mayor)   ·   Horizontal: relevancia (derecha = mayor)   ·   Bloque 2 · Verificación</p><p class="sr">Alto alcance, baja relevancia: Evitar: viral pero fuera de marca Alto alcance, alta relevancia: Producir ya Bajo alcance, baja relevancia: Descartar Bajo alcance, alta relevancia: Nicho útil: programar</p>
+<aside class="notes"><p>3 min. Cuadrante superior derecho: producir ya. Alto alcance pero baja relevancia: resistir la tentación. Alta relevancia y bajo alcance: nicho útil, programar. Resto: descartar.</p></aside>
+</section>
+<section data-n="21" data-block="2">
+<h2>Ejemplo: una tendencia falla cuatro filtros</h2><table class="" data-tabla-aula><tr><th>Filtro</th><th>Pregunta aplicada</th><th>Resultado</th></tr><tr><td>Exactitud</td><td>¿El 40 % de crecimiento aparece en el informe?</td><td>No se encuentra: pendiente</td></tr><tr><td>Atribución</td><td>¿Quién publicó la cifra?</td><td>Blog sin autor: rechazar</td></tr><tr><td>Actualidad</td><td>¿De cuándo es?</td><td>2023: obsoleta</td></tr><tr><td>Alcance</td><td>¿Volumen sostenido?</td><td>Pico de 2 semanas</td></tr><tr><td>Adecuación</td><td>¿Encaja con la marca?</td><td>Sí</td></tr></table><p class="acciones"></p><p class="pie">Ejemplo hipotético con fines didácticos. · Bloque 2 · Verificación</p>
+<aside class="notes"><p>5 min. Ejemplo ilustrativo (no real): una cafetería recibe de la IA la tendencia «cold brew nitro en casa». Recorrer los 5 filtros y mostrar el veredicto. Los datos son hipotéticos para ilustrar el método.</p></aside>
+</section>
+<section data-n="21b" data-block="2">
+<h2>El ejemplo, filtro por filtro</h2><div class="escena3d" data-escena="embudo" data-datos="{&quot;filtros&quot;: [[&quot;Exactitud&quot;, &quot;¿El 40 % de crecimiento aparece en el informe?&quot;], [&quot;Atribución&quot;, &quot;¿Quién publicó la cifra?&quot;], [&quot;Actualidad&quot;, &quot;¿De cuándo es?&quot;], [&quot;Alcance&quot;, &quot;¿Volumen sostenido?&quot;], [&quot;Adecuación&quot;, &quot;¿Encaja con la marca?&quot;]], &quot;resultados&quot;: [[&quot;No se encuentra: pendiente&quot;, false], [&quot;Blog sin autor: rechazar&quot;, false], [&quot;2023: obsoleta&quot;, false], [&quot;Pico de 2 semanas&quot;, false], [&quot;Sí&quot;, true]]}" data-prevent-swipe role="group" aria-label="Embudo aplicado al ejemplo" style="height:760px"></div><p class="pie">Ejemplo hipotético con fines didácticos. · Bloque 2 · Verificación</p>
+<aside class="notes"><p>5 min. Ejemplo ilustrativo (no real): una cafetería recibe de la IA la tendencia «cold brew nitro en casa». Recorrer los 5 filtros y mostrar el veredicto. Los datos son hipotéticos para ilustrar el método.</p></aside>
+</section>
+<section data-n="22" data-block="2">
+<h2>Actividad 2 (5 min, en tu celular): audita una tendencia</h2><div class="cards act-con-audit"><div class="card k0 fragment"><i>1</i><h3>Pide una tendencia (1 min)</h3><p>Con búsqueda web, enlace y fecha</p></div><div class="card k1 fragment"><i>2</i><h3>Aplica las 5 preguntas (3 min)</h3><p>Abre el enlace y anota ✓ / ✗</p></div><div class="card k2 fragment"><i>3</i><h3>Decide (1 min)</h3><p>Verificada y apta · Requiere ajuste · Rechazada</p></div></div><div data-fases="60,180,60"></div><div class="audit-vivo" data-audit-vivo></div><p class="pie">Bloque 2 · Verificación</p>
+<aside class="notes"><p>5 min. Parejas, una sola tendencia. Sin plantilla: cinco líneas en la app de notas. Para Alcance, usar Google Trends en el navegador del celular o marcar «sin dato». Entregable 1: captura de las notas. Una pareja comparte su veredicto.</p></aside>
+</section>
+</section>
+<section>
+<section data-n="23" data-block="3" class="cover">
+<img src="assets/image1.png" alt=""><h1>Bloque 3</h1><p>Tres fuentes para encontrar oportunidades de contenido</p>
+<aside class="notes"><p>1 min. Abrir el bloque. Duración aproximada: 23 min.</p></aside>
+</section>
+<section data-n="24" data-block="3">
+<h2>Hay tres fuentes de oportunidades verificables</h2><div class="cards "><div class="card k0 fragment"><i>1</i><h3>Novedades del sector</h3><p>Cambios regulatorios, productos y macroeconomía</p></div><div class="card k1 fragment"><i>2</i><h3>Competencia</h3><p>Brechas de contenido que nadie cubre bien</p></div><div class="card k2 fragment"><i>3</i><h3>Preguntas del público</h3><p>Dudas y fricciones reales en conversaciones</p></div></div><p class="pie">Bloque 3 · Fuentes de oportunidades</p>
+<aside class="notes"><p>3 min. Mapa del bloque: sector, competencia y público. Cada fuente se verifica con las 5 preguntas.</p></aside>
+</section>
+<section data-n="25" data-block="3">
+<h2>Fuente 1: el sector cambia antes de saturar medios</h2><div class="cards "><div class="card k0 fragment"><h3>Cambios regulatorios</h3><p>Nuevas reglas que generan dudas inmediatas en la audiencia</p></div><div class="card k1 fragment"><h3>Innovaciones de producto</h3><p>Lanzamientos y funciones que la gente aún no entiende</p></div><div class="card k2 fragment"><h3>Movimientos macroeconómicos</h3><p>Precios, tasas y consumo que cambian decisiones</p></div></div><p class="pie">Bloque 3 · Fuentes de oportunidades</p>
+<aside class="notes"><p>3 min. Detectar temprano cambios regulatorios, innovaciones de producto y movimientos macroeconómicos antes de que se saturen en medios. Siempre con fuentes.</p></aside>
+</section>
+<section data-n="26" data-block="3">
+<h2>Un prompt estructurado evita respuestas genéricas</h2><div class="prompt"><div class="campos"><label>Industria <input name="industria" autocomplete="off" placeholder="Ej. Cafetería"></label><label>Nicho <input name="nicho" autocomplete="off" placeholder="Ej. Cold brew"></label></div><div class="prompt-tools"><div class="chips"><strong>Ejemplos:</strong><button type="button" data-preset="Cafetería de especialidad|cold brew y café de origen">Cafetería</button><button type="button" data-preset="Software SaaS B2B|automatización para pymes">SaaS B2B</button><button type="button" data-preset="Educación en línea|cursos cortos de habilidades digitales">Educación</button><button type="button" data-preset="Salud y bienestar|nutrición preventiva">Salud</button></div><div class="chips"><strong>Ventana:</strong><button type="button" data-ventana="30" aria-pressed="false">30 d</button><button type="button" data-ventana="90" aria-pressed="true">90 d</button><button type="button" data-ventana="180" aria-pressed="false">180 d</button></div><button type="button" data-copy-prompt><i class="fa-regular fa-copy"></i> Copiar prompt</button><button type="button" data-reset-prompt>Restablecer</button></div><div class="hoja"><h3>Plantilla</h3><p>Actúa como analista de tendencias de <mark data-campo="industria">[industria]</mark>.</p><p>Busca novedades de los últimos <mark data-campo="ventana">90 días</mark> en <mark data-campo="nicho">[nicho]</mark>.</p><p>Usa fuentes primarias o medios reconocidos.</p><p>Tabla: tendencia · enlace · fecha · por qué importa.</p><p>Si no hay fuente verificable, dilo.</p></div></div><p class="pie">Bloque 3 · Fuentes de oportunidades</p>
+<aside class="notes"><p>4 min. Un prompt genérico produce resúmenes genéricos. Delimita rol, industria, fuentes requeridas y formato de salida, y pide enlaces y fechas.</p></aside>
+</section>
+<section data-n="27" data-block="3">
+<h2>Fuente 2: busca lo que la competencia no cubre</h2><div class="cards "><div class="card k0 fragment"><h3>Mapear</h3><p>La propuesta única de venta y el tono de voz de cada competidor</p></div><div class="card k1 fragment"><h3>Detectar brechas</h3><p>Dudas de la audiencia que nadie resuelve con profundidad</p></div><div class="card k2 fragment"><h3>Posicionar</h3><p>Narrativa propia en territorios desatendidos</p></div></div><p class="pie">Bloque 3 · Fuentes de oportunidades</p>
+<aside class="notes"><p>3 min. Mapear USP y tono de voz de competidores en canales públicos; detectar las dudas críticas que ninguno resuelve con profundidad.</p></aside>
+</section>
+<section data-n="28" data-block="3">
+<h2>Donde la competencia es débil hay oportunidad</h2><table class="" data-tabla-brechas><tr><th>Tema</th><th>Competidor A</th><th>Competidor B</th><th>¿Brecha nuestra?</th></tr><tr><td>Guía para principiantes</td><td>Profundo</td><td>Superficial</td><td>No: A ya lo cubre</td></tr><tr class="brecha"><td>Comparativas de precio</td><td>Ninguno</td><td>Superficial</td><td>Sí</td></tr><tr><td>Casos reales</td><td>Profundo</td><td>Ninguno</td><td>No: A ya lo cubre</td></tr><tr class="brecha"><td>Preguntas frecuentes</td><td>Superficial</td><td>Superficial</td><td>Sí</td></tr></table><p class="acciones"><button type="button" data-brechas aria-pressed="false">Resaltar brechas</button><button type="button" data-reset-brechas>Restablecer ejemplo</button><output class="brecha-resumen" aria-live="polite"></output></p><p class="sub">Brecha: ningún competidor lo cubre a fondo (clic en las celdas para simular). Ejemplo hipotético con fines didácticos.</p><p class="pie">Bloque 3 · Fuentes de oportunidades</p>
+<aside class="notes"><p>3 min. Ejemplo ilustrativo. Es brecha cuando ningún competidor cubre el tema a fondo. Rellenar con fuentes públicas, respetando términos de uso.</p></aside>
+</section>
+<section data-n="29" data-block="3">
+<h2>Fuente 3: el público te dice qué contenido falta</h2><p class="sub">Escucha social con PLN (procesamiento del lenguaje natural)</p><p class="sub">Procesa comentarios, foros y reseñas sin programar scripts</p><div class="cards "><div class="card k0 fragment"><h3>Picos de sentimiento</h3><p>Cuándo y por qué sube el entusiasmo o el enojo</p></div><div class="card k1 fragment"><h3>Puntos de fricción</h3><p>Problemas repetidos de las soluciones existentes</p></div></div><p class="pie">Bloque 3 · Fuentes de oportunidades</p>
+<aside class="notes"><p>3 min. La escucha social con PLN procesa comentarios, foros y reseñas sin programar scripts. Buscar picos de sentimiento y puntos de fricción recurrentes.</p></aside>
+</section>
+<section data-n="30" data-block="3">
+<h2>Cada pieza del calendario parte de un comentario</h2><div class="escena3d" data-escena="clusters" data-datos="[[&quot;Comentarios&quot;, &quot;Texto en bruto de la comunidad&quot;], [&quot;Clústeres&quot;, &quot;Dolor o duda agrupados&quot;], [&quot;Formato&quot;, &quot;Artículo, video o guía&quot;], [&quot;Calendario&quot;, &quot;Pieza con fecha y respaldo&quot;]]" data-prevent-swipe role="group" aria-label="Comentarios agrupados hasta llegar al calendario" style="height:760px"></div><p class="pie">Bloque 3 · Fuentes de oportunidades</p><p class="sr">Comentarios Texto en bruto de la comunidad Clústeres Dolor o duda agrupados Formato Artículo, video o guía Calendario Pieza con fecha y respaldo</p>
+<aside class="notes"><p>3 min. Flujo: comentarios en bruto, clústeres de dolor o duda y piezas resultantes con fecha. Cada pieza lleva el comentario que la respalda.</p></aside>
+</section>
+</section>
+<section>
+<section data-n="31" data-block="4" class="cover">
+<img src="assets/image1.png" alt=""><h1>Bloque 4</h1><p>Ética, priorización y criterio humano</p>
+<aside class="notes"><p>1 min. Abrir el bloque.</p></aside>
+</section>
+<section data-n="32" data-block="4">
+<h2>Clasifica cada fuente: verde, amarillo o rojo</h2><div class="semaforo"><button type="button" class="luz verde" aria-pressed="false"><h3>Verde</h3><p>Datos públicos y APIs oficiales</p></button><button type="button" class="luz amarillo" aria-pressed="false"><h3>Amarillo</h3><p>Auditar términos y privacidad (LFPDPPP en México; RGPD si hay datos de la UE)</p></button><button type="button" class="luz rojo" aria-pressed="false"><h3>Rojo</h3><p>Violar robots.txt o términos, scraping masivo, copiar contenido protegido</p></button></div><div class="semaforo-detalle" aria-live="polite"></div><p class="sub">LFPDPPP: Ley Federal de Protección de Datos Personales en Posesión de los Particulares · RGPD: Reglamento General de Protección de Datos (UE) · API: interfaz de programación</p><p class="pie">Bloque 4 · Ética y criterio humano</p>
+<aside class="notes"><p>3 min. Verde: datos públicos y APIs oficiales. Amarillo: revisar términos de servicio y privacidad (LFPDPPP en México; RGPD si hay datos de la UE). Rojo: violar robots.txt, scraping masivo o inyectar datos privados. Recordatorio, no asesoría legal: consultar al área jurídica.</p></aside>
+</section>
+<section data-n="33" data-block="4">
+<h2>Nunca pegues datos confidenciales en IA comercial</h2><div class="cards bajas"><div class="card k0 fragment"><h3>No pegar</h3><p>Información confidencial interna ni datos de clientes sin anonimizar</p></div><div class="card k1 fragment"><h3>Propiedad intelectual</h3><p>Recopilar datos públicos no es copiar contenido protegido</p></div><div class="card k2 fragment"><h3>Buena práctica</h3><p>Anonimizar, minimizar y registrar de dónde sale cada dato</p></div></div><div class="anon-box" data-anon></div><p class="pie">Bloque 4 · Ética y criterio humano</p>
+<aside class="notes"><p>2 min. Nunca pegar información confidencial interna ni datos de clientes sin anonimizar en un modelo comercial. Distinguir datos transparentes y públicos de apropiación de contenido protegido.</p></aside>
+</section>
+<section data-n="34" data-block="4">
+<h2>Analizar a la competencia no es infiltrarse</h2><div class="cards bajas"><div class="card k0 fragment"><h3>Solo lo público</h3><p>No saltar muros de pago ni inicios de sesión</p></div><div class="card k1 fragment"><h3>Sin engaños</h3><p>No crear cuentas falsas para ver contenido ajeno</p></div><div class="card k2 fragment"><h3>Inspirarse, no copiar</h3><p>Detectar la brecha y crear contenido propio</p></div></div><div class="quiz"><div class="caso" data-ok="verde" data-exp="Verde: analizar información pública abierta sin saltar barreras es válido."><span>Leer la web pública de un competidor</span><button type="button" data-r data-v="verde">Verde</button><button type="button" data-r data-v="amarillo">Amarillo</button><button type="button" data-r data-v="rojo">Rojo</button><output aria-live="polite"></output></div><div class="caso" data-ok="amarillo" data-exp="Amarillo: aunque el comentario es público, contiene datos personales y exige revisar términos y anonimizar (LFPDPPP / RGPD)."><span>Exportar comentarios públicos con nombres de usuarios</span><button type="button" data-r data-v="verde">Verde</button><button type="button" data-r data-v="amarillo">Amarillo</button><button type="button" data-r data-v="rojo">Rojo</button><output aria-live="polite"></output></div><div class="caso" data-ok="rojo" data-exp="Rojo: copiar contenido protegido infringe propiedad intelectual; hay que inspirarse y crear contenido propio."><span>Copiar su artículo</span><button type="button" data-r data-v="verde">Verde</button><button type="button" data-r data-v="amarillo">Amarillo</button><button type="button" data-r data-v="rojo">Rojo</button><output aria-live="polite"></output></div><div class="caso" data-ok="rojo" data-exp="Rojo: crear cuentas falsas viola términos de servicio y ética profesional."><span>Entrar con una cuenta falsa</span><button type="button" data-r data-v="verde">Verde</button><button type="button" data-r data-v="amarillo">Amarillo</button><button type="button" data-r data-v="rojo">Rojo</button><output aria-live="polite"></output></div></div><div class="quiz-pie" aria-live="polite"></div><p class="pie">Bloque 4 · Ética y criterio humano</p>
+<aside class="notes"><p>4 min. Pregunta al grupo, a mano alzada: ¿verde, amarillo o rojo? Leer la web pública de un competidor; copiar su artículo; entrar con una cuenta falsa. Recordatorio, no asesoría legal.</p></aside>
+</section>
+<section data-n="35" data-block="4">
+<h2>La IA acelera; la decisión editorial es humana</h2><div class="escena3d" data-escena="ciclo" data-datos="[[&quot;IA investiga&quot;, &quot;Busca y estructura datos&quot;], [&quot;Especialista audita&quot;, &quot;Aplica las 5 preguntas&quot;], [&quot;Decide&quot;, &quot;Aprueba, ajusta o descarta&quot;], [&quot;Publica y aprende&quot;, &quot;Retroalimenta el siguiente ciclo&quot;]]" data-prevent-swipe role="group" aria-label="Ciclo: investigar, auditar, decidir y publicar" style="height:700px"></div><p class="sub">Gartner: 94 % de los líderes de marketing planea invertir más en contacto humano (408 líderes, jul.–ago. 2026, vía Enrich Labs).</p><p class="pie">Bloque 4 · Ética y criterio humano</p><p class="sr">IA investiga Busca y estructura datos Especialista audita Aplica las 5 preguntas Decide Aprueba, ajusta o descarta Publica y aprende Retroalimenta el siguiente ciclo</p>
+<aside class="notes"><p>3 min. La IA investiga y estructura; el especialista audita con el framework y valida la publicación. Contexto: según Gartner, el 94 % planea invertir más en contacto humano; es una intención de inversión, no una prueba de resultados.</p></aside>
+</section>
+<section data-n="36" data-block="4">
+<h2>Prioriza solo lo que tiene respaldo demostrable</h2><div class="cards bajas"><div class="card k0 fragment"><h3>Verificar</h3><p>Cada tema pasa las 5 preguntas, con fuente y fecha</p></div><div class="card k1 fragment"><h3>Descartar</h3><p>Oportunidades sin respaldo factual o de bajo impacto comercial</p></div><div class="card k2 fragment"><h3>Priorizar</h3><p>Contenidos con respaldo demostrable y encaje con la marca</p></div></div><div class="veredicto-box" data-veredicto></div><p class="pie">Bloque 4 · Ética y criterio humano</p>
+<aside class="notes"><p>3 min. Criterio: descartar oportunidades sin respaldo factual o de bajo impacto comercial. Clasificar cada tema como «Verificada y apta», «Requiere ajuste» o «Rechazada».</p></aside>
+</section>
+</section>
+<section>
+<section data-n="37" data-block="5" class="cover">
+<img src="assets/image1.png" alt=""><h1>Taller</h1><p>Tres entregables en el aula</p>
+<aside class="notes"><p>1 min. Abrir el taller.</p></aside>
+</section>
+<section data-n="38" data-block="5">
+<h2>El curso produce tres entregables verificables</h2><div class="cards " data-entregables><div class="card k0 fragment"><h3>Reporte de auditoría</h3><p>Tendencias evaluadas con la matriz de las 5 preguntas</p></div><div class="card k1 fragment"><h3>Mapa de brechas</h3><p>Content gaps detectados en fuentes públicas de la competencia</p></div><div class="card k2 fragment"><h3>Calendario editorial</h3><p>Comentarios de la audiencia convertidos en piezas sustentadas</p></div></div><p class="taller-progreso" aria-live="polite"></p><p class="pie">Taller</p>
+<aside class="notes"><p>1 min. El reporte de auditoría ya salió de la Actividad 2; faltan brechas y calendario. Se trabaja en parejas, solo con el celular.</p></aside>
+</section>
+<section data-n="39" data-block="5">
+<h2>Actividad 3 (5 min, en tu celular): encuentra una brecha</h2><div class="cards "><div class="card k0 fragment"><i>1</i><h3>Elige 2 competidores (1 min)</h3><p>Sus perfiles o sitios públicos</p></div><div class="card k1 fragment"><i>2</i><h3>Revisa 3 temas (3 min)</h3><p>Anota: profundo, superficial o ninguno</p></div><div class="card k2 fragment"><i>3</i><h3>Señala la brecha (1 min)</h3><p>Un tema que nadie cubre bien, con el enlace revisado</p></div></div><div data-fases="60,180,60"></div><p class="pie">Taller</p>
+<aside class="notes"><p>5 min. Parejas, cada persona revisa un competidor. Solo contenido público. Entregable 2: mapa de brechas en la app de notas.</p></aside>
+</section>
+<section data-n="40" data-block="5">
+<h2>Actividad 4 (5 min, celular): arma el calendario</h2><div class="cards "><div class="card k0 fragment"><i>1</i><h3>Reúne 5 comentarios (2 min)</h3><p>Públicos y sin datos personales</p></div><div class="card k1 fragment"><i>2</i><h3>Pide agruparlos a la IA (2 min)</h3><p>«Agrupa las dudas y propón 3 piezas, sin inventar»</p></div><div class="card k2 fragment"><i>3</i><h3>Agenda (1 min)</h3><p>3 piezas con fecha y comentario</p></div></div><div data-fases="120,120,60" data-prompt="Agrupa estas dudas reales de la audiencia por tema y propón 3 piezas de contenido (formato y objetivo), sin inventar datos ni citar comentarios que no estén aquí:&#10;[pega aquí 5 comentarios públicos sin nombres personales]"></div><p class="pie">Taller</p>
+<aside class="notes"><p>5 min. Parejas. Copiar comentarios de una publicación pública de su nicho. Entregable 3: calendario de 3 piezas. Cierre: una pareja comparte.</p></aside>
+</section>
+<section data-n="41" data-block="5">
+<h2>La IA da ventaja solo si es trazable y verificada</h2><div class="cards "><div class="card k0 fragment"><h3>Trazable</h3><p>Cada afirmación con fuente primaria y fecha</p></div><div class="card k1 fragment"><h3>Verificada</h3><p>Pasa las 5 preguntas antes de entrar a la estrategia</p></div><div class="card k2 fragment"><h3>Alineada</h3><p>Encaja con la voz y los objetivos de la marca, con criterio humano al final</p></div></div><p class="pie">Taller</p>
+<aside class="notes"><p>3 min. Mensaje final: la IA genera ventaja competitiva solo si sus hallazgos son trazables, verificados y alineados con la identidad de marca.</p></aside>
+</section>
+<section data-n="42" data-block="5">
+<h2>Referencias</h2><ul class="refs"><li>HubSpot (2026). State of Marketing Report 2026 (1,500+ profesionales de marketing, abr. 2026).</li><li>Gartner (2026). Consumer survey, 307 consumidores de EE. UU., mar. 2026, vía Enrich Labs.</li><li>Gartner (2026). Encuesta a 408 líderes sénior de marketing, jul.–ago. 2026, vía Enrich Labs.</li><li>Ahrefs (19 may. 2025). 74% of New Webpages Include AI Content (Study of 900k Pages). <a href="https://ahrefs.com/blog/what-percentage-of-new-content-is-ai-generated" target="_blank" rel="noopener noreferrer">ahrefs.com/blog/what-percentage-of-new-content-is-ai-generated</a></li></ul>
+<aside class="notes"><p>0 min. Fuentes de las cifras, verificadas en la libreta del curso. Se queda en pantalla durante preguntas si se desea.</p></aside>
+</section>
+</section>
+</div></div>
+<script src="reveal/reveal.js"></script>
+<script src="reveal/notes.js"></script>
+<script src="plugins/three.min.js"></script>
+<script src="plugins/anything/plugin.js"></script>
+<script src="plugins/customcontrols/plugin.js"></script>
+<script src="plugins/chalkboard/plugin.js"></script>
+<script src="plugins/menu/menu.js"></script>
+<script src="plugins/chart.umd.js"></script>
+<script src="interactivo.js"></script>
+<script>
+Reveal.initialize({width:1920,height:1080,margin:0,center:false,hash:true,transition:'slide',scrollActivationWidth:null,slideNumber:false,pdfSeparateFragments:false,anything:ANYTHING_CONFIG,
+customcontrols:{controls:[{icon:'<i class="fa fa-pen-square"></i>',title:'Pizarra (B)',action:'RevealChalkboard.toggleChalkboard();'},{icon:'<i class="fa fa-pen"></i>',title:'Anotar sobre la diapositiva (C)',action:'RevealChalkboard.toggleNotesCanvas();'}]},
+menu:{path:"plugins/menu/",loadIcons:false,side:"left",width:"third",numbers:"h.v",titleSelector:"h2, h1",useTextContentForMissingTitles:false,openButton:true,keyboard:true},plugins:[RevealNotes,RevealAnything,RevealCustomControls,RevealChalkboard,RevealMenu]});
+</script>
+</body>
+</html>
